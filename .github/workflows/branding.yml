@@ -3,7 +3,7 @@ name: Build AMG branded image
 # Immagine AMG = immagine ufficiale Twenty a versione fissa + favicon AMG.
 # Node: si copia il binario dall'immagine ufficiale node:<NODE_VERSION>-alpine
 # quando Twenty non ha ancora preso un security release di Node (dicembre 2026:
-# Twenty v2.70.0 usa Node 26.13.1, il fix del 9/12 è in 26.15.0). Quando
+# Twenty v2.71.0 usa Node 26.13.1, il fix del 9/12 è in 26.15.0). Quando
 # l'immagine Twenty ha già un Node uguale o più nuovo, togliere l'override.
 #
 # Lanciato a mano con publish=false fa solo build e controlli (niente push).
@@ -27,9 +27,9 @@ permissions:
   packages: write
 
 env:
-  TWENTY_VERSION: v2.70.0
+  TWENTY_VERSION: v2.71.0
   NODE_VERSION: 26.15.0
-  ALPINE_VERSION: '3.23'
+  ALPINE_VERSION: '3.24' # 26.15.0 esiste solo su 3.24/3.25; Twenty è su 3.23: i controlli sotto verificano che il binario giri
   # Immagine in produzione prima di questo aggiornamento (v2.51.0, build 23/10/2026)
   ROLLBACK_DIGEST: sha256:6a01851550956ccf6c6516d7fdc2c189b4f8aa84052ce72162029876bfd81398
   ROLLBACK_TAG: rollback-v2.51.0
