@@ -42,7 +42,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Download AMG favicon
-        run: curl -fsSL "https://amgboatxp.com/wp-content/uploads/2024/02/Favicon.jpg" -o /tmp/favicon.jpg
+        # Il vecchio Favicon.jpg di WordPress non esiste più dal passaggio al nuovo sito (amg-site):
+        # si usa l'apple-touch-icon del sito attuale (180x180, stesso marchio).
+        run: curl -fsSL "https://amgboatxp.com/apple-touch-icon.png" -o /tmp/favicon.jpg
 
       - name: Generate icon set (all sizes, same filenames)
         run: |
