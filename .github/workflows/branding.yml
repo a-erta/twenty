@@ -3,7 +3,7 @@ name: Build AMG branded image
 # Immagine AMG = immagine ufficiale Twenty a versione fissa + favicon AMG.
 # Node: si copia il binario dall'immagine ufficiale node:<NODE_VERSION>-alpine
 # quando Twenty non ha ancora preso un security release di Node (dicembre 2026:
-# Twenty v2.71.2 usa Node 26.13.1, il fix del 9/12 è in 26.15.0). Quando
+# Twenty v2.70.0 usa Node 26.13.1, il fix del 9/12 è in 26.15.0). Quando
 # l'immagine Twenty ha già un Node uguale o più nuovo, togliere l'override.
 #
 # Lanciato a mano con publish=false fa solo build e controlli (niente push).
@@ -27,7 +27,7 @@ permissions:
   packages: write
 
 env:
-  TWENTY_VERSION: v2.71.2
+  TWENTY_VERSION: v2.70.0
   NODE_VERSION: 26.15.0
   ALPINE_VERSION: '3.23'
   # Immagine in produzione prima di questo aggiornamento (v2.51.0, build 23/10/2026)
@@ -61,6 +61,7 @@ jobs:
 
       - name: Inspect upstream image
         run: |
+          echo "tag recenti su Docker Hub: $(curl -fsSL 'https://hub.docker.com/v2/repositories/twentycrm/twenty/tags?page_size=12&ordering=last_updated' | jq -r '[.results[].name]|join(" ")')"
           UP=twentycrm/twenty:$TWENTY_VERSION
           docker pull -q "$UP"
           echo "upstream digest: $(docker inspect -f '{{index .RepoDigests 0}}' "$UP")"
