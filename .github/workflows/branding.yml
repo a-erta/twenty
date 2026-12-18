@@ -3,8 +3,9 @@ name: Build AMG branded image
 # Immagine AMG = immagine ufficiale Twenty a versione fissa + favicon AMG.
 # Node: si copia il binario dall'immagine ufficiale node:<NODE_VERSION>-alpine
 # quando Twenty non ha ancora preso un security release di Node (dicembre 2026:
-# Twenty v2.71.0 usa Node 26.13.1, il fix del 9/12 è in 26.15.0). Quando
-# l'immagine Twenty ha già un Node uguale o più nuovo, togliere l'override.
+# Twenty v2.71.0 usa Node 26.13.1; il fix del 9/12 è in 26.15.0, quello del 17/12
+# per CVE-2026-143945, critica, JSON.parse, in 26.15.1). Quando l'immagine Twenty
+# ha già un Node uguale o più nuovo, togliere l'override.
 #
 # Lanciato a mano con publish=false fa solo build e controlli (niente push).
 # Con publish=true salva prima l'immagine in uso come :rollback-<versione
@@ -28,11 +29,12 @@ permissions:
 
 env:
   TWENTY_VERSION: v2.71.0
-  NODE_VERSION: 26.15.0
-  ALPINE_VERSION: '3.24' # 26.15.0 esiste solo su 3.24/3.25; Twenty è su 3.23: i controlli sotto verificano che il binario giri
-  # Immagine in produzione prima di questo aggiornamento (v2.51.0, build 23/10/2026)
-  ROLLBACK_DIGEST: sha256:6a01851550956ccf6c6516d7fdc2c189b4f8aa84052ce72162029876bfd81398
-  ROLLBACK_TAG: rollback-v2.51.0
+  NODE_VERSION: 26.15.1 # CVE-2026-143945 (Node, critica, 17/12/2026): 26.x fino a 26.15.0 colpite
+  ALPINE_VERSION: '3.24' # le 26.15.x esistono solo su 3.24/3.25; Twenty è su 3.23: i controlli sotto verificano che il binario giri
+  # Immagine in produzione prima di questo aggiornamento (v2.71.0-node26.15.0, build 11/12/2026,
+  # digest del deploy live di twenty-server e twenty-worker)
+  ROLLBACK_DIGEST: sha256:b788d7bea0a717a2f9a9168069be01b00039efbf1ec9a2426539f2428eca0e26
+  ROLLBACK_TAG: rollback-v2.71.0-node26.15.0
   ICONS_DIR: /app/packages/twenty-server/dist/front/images/icons
 
 jobs:
